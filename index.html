@@ -15,12 +15,13 @@
   @font-face { font-family: "SKODA Next"; font-weight: 700; font-style: normal;
     src: url("fonts/SKODANextW01-Bold.woff2") format("woff2"), url("fonts/SKODANextW01-Bold.woff") format("woff"); }
 
-  /* Barevné schéma (viz assets.md): Emerald Green + Electric Green */
+  /* Barevné schéma: letní modrá + Electric Green (letní varianta, jinak viz assets.md) */
   :root {
-    --bg1: #0E3A2F;                                          /* Emerald Green – primární */
-    --bg2: color-mix(in srgb, #0E3A2F 85%, #fff);            /* světlejší odstín pro přechod */
+    --bg1: #0A6EBD;                                          /* letní modrá obloha */
+    --bg2: #3FB6F0;                                          /* světlejší odstín pro přechod */
     --accent: #78FAAE;                                       /* Electric Green – akcent */
     --text: #FFFFFF;
+    --c1: #FFD23F; --c2: #FF6B8B; --c3: #E8FBFF;           /* veselé doplňkové barvy */
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -29,7 +30,9 @@
     padding: 24px;
     font-family: "SKODA Next", Arial, "Helvetica Neue", Helvetica, sans-serif;
     color: var(--text);
-    background: radial-gradient(circle at 20% 10%, var(--bg2), var(--bg1) 70%);
+    background: radial-gradient(circle at 88% 6%, rgba(255,214,64,.9) 0, rgba(255,214,64,.35) 90px, transparent 220px),
+                radial-gradient(circle at 20% 10%, var(--bg2), var(--bg1) 75%);
+    background-attachment: fixed;
     overflow-x: hidden;
   }
   .snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
@@ -43,30 +46,36 @@
     max-width: 560px; width: 100%;
     padding: 48px 36px;
     text-align: center;
-    border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-    outline: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
-    outline-offset: 8px;
-    background: rgba(0,0,0,.18);
+    border: 4px dashed var(--c1);
+    background: rgba(255,255,255,.14);
     backdrop-filter: blur(4px);
-    border-radius: 4px;
+    border-radius: 36px;
   }
-  .emoji { font-size: 44px; margin-bottom: 8px; }
+  .emoji { font-size: 72px; margin-bottom: 4px; display: inline-block; animation: bounce 2s ease-in-out infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-14px) rotate(6deg); } }
   .eyebrow {
     letter-spacing: .12em;
-    font-size: 13px; color: var(--accent);
+    font-size: 15px; color: var(--c1); font-weight: 700;
   }
   h1 {
     font-size: clamp(34px, 8vw, 52px);
-    font-weight: 300; line-height: 1.1;
+    font-weight: 700; line-height: 1.1;
     margin: 14px 0 10px;
+    background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
   }
-  .tagline { font-style: italic; opacity: .85; margin-bottom: 30px; }
-  .divider { width: 70px; height: 1px; background: var(--accent); margin: 0 auto 28px; }
+  .tagline { font-size: 18px; opacity: .95; margin-bottom: 28px; }
+  .divider { width: 120px; height: 8px; border-radius: 8px; margin: 0 auto 28px;
+    background: linear-gradient(90deg, var(--c1) 0 33%, var(--c2) 33% 66%, var(--c3) 66%); }
   dl { display: grid; gap: 18px; margin-bottom: 32px; }
   dt {
-    font-size: 14px; letter-spacing: .1em;
-    color: var(--accent); margin-bottom: 4px;
+    display: inline-block; font-size: 14px; font-weight: 700; letter-spacing: .08em;
+    color: #063B63; background: var(--c1);
+    padding: 3px 16px; border-radius: 999px; margin-bottom: 8px;
   }
+  dl > div:nth-child(2) dt { background: var(--c2); }
+  dl > div:nth-child(3) dt { background: var(--c3); }
   dd { font-size: 22px; }
   dd small { display: block; font-size: 15px; opacity: .75; margin-top: 2px; }
   dd a { color: inherit; text-underline-offset: 4px; text-decoration-color: var(--accent); }
@@ -74,19 +83,28 @@
   .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
   .btn {
     font: inherit; font-size: 15px; cursor: pointer; text-decoration: none;
-    padding: 12px 22px; border-radius: 4px; font-weight: 700;
-    border: 1px solid var(--accent); color: var(--accent); background: transparent;
+    padding: 14px 26px; border-radius: 999px; font-weight: 700;
+    border: 3px solid var(--accent); color: var(--accent); background: transparent;
     transition: all .2s;
   }
+  .btn.primary { box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 55%, #000); }
   .btn.primary { background: var(--accent); color: var(--bg1); }
-  .btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+  .btn:hover { transform: translateY(-3px) rotate(-1deg); filter: brightness(1.1); }
+  /* Konfety */
+  .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .confetti i { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 3px;
+    animation: confetti linear infinite; }
+  @keyframes confetti { to { transform: translateY(110vh) rotate(540deg); } }
+
   [hidden] { display: none !important; }
-  @media print { .snow, .buttons { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .emoji, .confetti i { animation: none; } }
+  @media print { .snow, .confetti, .buttons { display: none; } }
 </style>
 </head>
 <body>
 
 <div class="snow" id="snow" aria-hidden="true"></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
 
 <main class="card">
   <div class="emoji" id="emoji"></div>
@@ -115,17 +133,17 @@
    Soubor pak uložte pod názvem akce (např. firemni-snidane.html).
    ============================================================ */
 const EVENT = {
-  emoji:    "🎄",
+  emoji:    "🎈",
   eyebrow:  "Srdečně vás zveme na",
-  title:    "Vánoční večírek",
-  tagline:  "Sejdeme se, poklábosíme a oslavíme společně konec roku.",
+  title:    "Den dětí",
+  tagline:  "Přijďte oslavit Den dětí společně s námi.",
 
-  date:     "2026-12-21",          // RRRR-MM-DD
-  start:    "19:00",               // začátek
-  end:      "01:00",               // konec (volitelné, např. "23:59")
+  date:     "2027-06-01",          // RRRR-MM-DD
+  start:    "09:00",               // začátek
+  end:      "15:00",               // konec (volitelné, např. "23:59")
 
-  venue:    "Karlínská holka",
-  address:  "Lyčkovo náměstí, Praha 8 – Karlín", // použije se pro odkaz na mapu
+  venue:    "Želetavská 1525/1",
+  address:  "Praha 4", // použije se pro odkaz na mapu
 
   dress:    "Casual",
   note:     "",                    // volitelný vzkaz (parkování, vstup, jídlo…)
@@ -133,7 +151,7 @@ const EVENT = {
   rsvpEmail: "",                   // e-mail pro potvrzení účasti; prázdné = tlačítko se nezobrazí
   rsvpDeadline: "",                // např. "do 18. 12."
 
-  snow: true                       // padající sníh (pro jiné akce dejte false)
+  snow: false                      // padající sníh (pro jiné akce dejte false)
 };
 /* ============================================================ */
 
@@ -195,6 +213,17 @@ $("ics").addEventListener("click", () => {
   a.download = "pozvanka.ics";
   a.click();
 });
+
+/* Konfety (dětský design) */
+{
+  const box = $("confetti"), cols = ["#FFD23F", "#FF6B8B", "#FFFFFF", "#78FAAE"];
+  for (let i = 0; i < 36; i++) {
+    const f = document.createElement("i");
+    f.style.cssText = `left:${Math.random() * 100}%;background:${cols[i % 4]};` +
+      `animation-duration:${6 + Math.random() * 8}s;animation-delay:${-Math.random() * 12}s;opacity:.85`;
+    box.appendChild(f);
+  }
+}
 
 /* Sníh */
 if (EVENT.snow) {
